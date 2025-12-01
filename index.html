@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch the Square</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</head>
+
+<body>
+    <h1>🎯 Спіймай квадрат!</h1>
+    <p>Очки: <span id="score">0</span></p>
+
+    <div id="game-area">
+        <div id="square"></div>
+    </div>
+
+    <script>
+        const square = document.getElementById("square");
+        const scoreEl = document.getElementById("score");
+        let score = 0;
+
+        function moveSquare() {
+            const area = document.getElementById("game-area");
+            const maxX = area.clientWidth - 50;
+            const maxY = area.clientHeight - 50;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            square.style.left = x + "px";
+            square.style.top = y + "px";
+        }
+
+        square.addEventListener("click", () => {
+            score++;
+            scoreEl.textContent = score;
+            moveSquare();
+        });
+
+        moveSquare();
+    </script>
+</body>
+</html>
